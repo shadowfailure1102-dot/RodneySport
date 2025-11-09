@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rodney Sport - Catálogo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header>
+    <img src="img/logo.png" alt="Logo Rodney Sport" class="logo">
+    <h1>Rodney Sport</h1>
+    <input type="text" id="buscador" placeholder="Buscar camiseta...">
+  </header>
+
+  <main class="catalogo">
+    <div class="producto" data-nombre="modelo azul roja titan">
+      <a href="productos/modelo.html">
+        <img src="img/modelo1.jpg" alt="Camiseta Modelo 1">
+        <h2>Titan</h2>
+        <p>Azul oscuro con detalles rojos</p>
+      </a>
+    </div>
+
+    <div class="producto" data-nombre="furia roja deportiva">
+      <a href="productos/modelo.html">
+        <img src="img/modelo2.jpg" alt="Camiseta Furia Roja">
+        <h2>Furia Roja</h2>
+        <p>Roja con detalles azul oscuro</p>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Rodney Sport - La marca de campeones</p>
+  </footer>
+
+  <script>
+    const buscador = document.getElementById('buscador');
+    buscador.addEventListener('input', () => {
+      const texto = buscador.value.toLowerCase();
+      document.querySelectorAll('.producto').forEach(prod => {
+        const nombre = prod.dataset.nombre;
+        prod.style.display = nombre.includes(texto) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
